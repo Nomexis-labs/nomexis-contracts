@@ -1,87 +1,120 @@
-[![banner](https://user-images.githubusercontent.com/105896/160323402-1e5854cb-e6cf-4c0a-9479-e4303c642720.png)](https://perp.com/)
+# Nomexis Contracts
 
-# perp-curie-contract
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Solidity](https://img.shields.io/badge/Solidity-^0.8.0-363636.svg)](https://soliditylang.org/)
+[![Hardhat](https://img.shields.io/badge/Hardhat-2.0-yellow.svg)](https://hardhat.org/)
 
-[![@perp/curie-contract on npm](https://img.shields.io/npm/v/@perp/curie-contract?style=flat-square)](https://www.npmjs.com/package/@perp/curie-contract)
-[![@perp/curie-deployments on npm](https://img.shields.io/npm/v/@perp/curie-deployments?style=flat-square)](https://www.npmjs.com/package/@perp/curie-deployments)
+**Smart contracts for the Nomexis perpetual derivatives venue.**
 
-This repository contains the core smart contracts for [Perpetual Protocol Curie (v2)](https://perp.com/).
+> ⚠️ **Fork Notice**: This repository is based on [Perpetual Protocol Curie](https://github.com/perpetual-protocol/perp-curie-contract) and is licensed under GPL-3.0.
 
-Contract source code and metadata are also published as npm packages:
+## Overview
 
-- [@perp/curie-contract](https://www.npmjs.com/package/@perp/curie-contract) (source code)
-- [@perp/curie-deployments](https://www.npmjs.com/package/@perp/curie-deployments) (artifacts and deployed addresses)
+Nomexis Contracts implement perpetual futures market mechanics for institutional participants on Canton Network.
 
-## Get Started
+## Attribution
 
-Please check out:
+This project contains code derived from:
 
-- [Perpetual Protocol v2 Smart Contract Documentation](https://docs.perp.com/)
-- [Perpetual Protocol v2 User Docs](https://support.perp.com//)
+- **Perpetual Protocol** — [github.com/perpetual-protocol/perp-curie-contract](https://github.com/perpetual-protocol/perp-curie-contract)
+- **License**: GNU General Public License v3.0
+- **Modifications by**: Nomexis Labs
 
-## Deployments
+### What We Modified
 
-Perpetual Protocol Curie (v2) are deployed on Optimism mainnet (an Ethereum Layer 2 network).
+- Deployment configuration for Canton Network
+- Risk parameter calibration
+- Oracle integration choices
+- Market configuration
 
-Contract addresses:
+See [CHANGES.md](./CHANGES.md) for detailed modifications.
 
-- https://metadata.perp.exchange/v2/optimism.json (Optimism mainnet)
-- https://metadata.perp.exchange/v2/optimism-goerli.json (Optimism Goerli testnet)
+## Architecture
 
-You could also find the deployed contract addresses inside the npm package [@perp/curie-deployments](https://www.npmjs.com/package/@perp/curie-deployments).
+```
+Core Contracts
+├── ClearingHouse.sol      # Main trading logic
+├── MarketRegistry.sol     # Market configuration
+├── Vault.sol              # Collateral management
+├── OrderBook.sol          # Order matching
+└── Exchange.sol           # Settlement
 
-## Local Development
-
-You need Node.js 16+ to build. Use [nvm](https://github.com/nvm-sh/nvm) to install it.
-
-Clone this repository, install Node.js dependencies, and build the source code:
-
-```bash
-git clone git@github.com:perpetual-protocol/perp-curie-contract.git
-npm i
-npm run build
+Supporting Contracts
+├── CollateralManager.sol  # Multi-collateral support
+├── InsuranceFund.sol      # Protocol insurance
+└── DelegateApproval.sol   # Account delegation
 ```
 
-If the installation failed on your machine, please try a vanilla install instead:
+## Tech Stack
+
+- Solidity ^0.8.0
+- Hardhat
+- TypeScript
+- Ethers.js
+
+## Development
+
+### Prerequisites
+
+- Node.js 18+
+- pnpm
+
+### Setup
 
 ```bash
-npm run clean
-rm -rf node_modules/
-rm package-lock.json
-npm install
-npm run build
+git clone https://github.com/Nomexis-labs/nomexis-contracts.git
+cd nomexis-contracts
+pnpm install
 ```
 
-Run all the test cases:
+### Compile
 
 ```bash
-npm run test
+npx hardhat compile
 ```
 
-## Changelog
+### Test
 
-See [CHANGELOG](https://github.com/perpetual-protocol/perp-curie-contract/blob/main/CHANGELOG.md).
+```bash
+npx hardhat test
+```
 
-## Audit Reports
+### Deploy
 
-See [audits](https://github.com/perpetual-protocol/perp-curie-contract/tree/main/audits).
+```bash
+npx hardhat run scripts/deploy.ts --network canton
+```
 
-## Bug Bounty Program
+## Configuration
 
-This repository is subject to the Perpetual Protocol v2 bug bounty program, [per the terms defined on ImmuneFi](https://immunefi.com/bounty/perpetual/).
+Key parameters in `hardhat.config.ts`:
 
-## Grant Program
+- `INITIAL_MARGIN_RATIO` — Minimum collateral ratio
+- `MAINTENANCE_MARGIN_RATIO` — Liquidation threshold
+- `LIQUIDATION_PENALTY` — Penalty for liquidated positions
+- `PROTOCOL_FEE` — Trading fee rate
 
-Projects, ideas and events that benefit Perpetual Protocol and its ecosystem are eligible for [grants](https://perp.com/grants)!
+## Security
 
-## Related Projects
+- Audited by [auditor name] (if applicable)
+- Bug bounty program: [link]
 
-- [perp-oracle-contract](https://github.com/perpetual-protocol/perp-oracle-contract)
-- [perp-curie-periphery-contract](https://github.com/perpetual-protocol/perp-curie-periphery-contract)
-- [perp-curie-subgraph](https://github.com/perpetual-protocol/perp-curie-subgraph)
+**⚠️ These contracts have not been audited yet. Use at your own risk.**
 
+## License
+
+GNU General Public License v3.0 — see [LICENSE](./LICENSE).
+
+This means:
+- ✅ You can use, modify, and distribute
+- ✅ You must keep the source code open
+- ✅ You must preserve the GPL license
+
+## Related Repositories
+
+- [nomexis-oracle](https://github.com/Nomexis-labs/nomexis-oracle) — Price feed contracts
+- [nomexis-web](https://github.com/Nomexis-labs/nomexis-web) — Trading frontend
 
 ---
 
-> If any features/functionalities described in the Perpetual Protocol documentation, code comments, marketing, community discussion or announcements, pre-production or testing code, or other non-production-code sources, vary or differ from the code used in production, in case of any dispute, the code used in production shall prevail.
-
+Built for the [Canton Network](https://canton.network) ecosystem.
